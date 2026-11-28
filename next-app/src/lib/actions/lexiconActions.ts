@@ -72,10 +72,18 @@ export async function getPublishedLexiconWords(): Promise<LexiconWordItem[]> {
         { word: 'asc' }
       ]
     });
-    if (words && words.length > 0) {
+    // If the database has at least 5 words, treat it as a seeded production database.
+    // If it only has test words (e.g., < 5 words), merge with the curated 157-word fallback library.
+    if (words && words.length >= 5) {
       return words;
     }
-    return getFallbackWords();
+    const fallback = getFallbackWords();
+    if (words && words.length > 0) {
+      const existingSlugs = new Set(words.map((w) => w.slug));
+      const filteredFallback = fallback.filter((f) => !existingSlugs.has(f.slug));
+      return [...words, ...filteredFallback];
+    }
+    return fallback;
   } catch (error) {
     console.error('Error fetching published lexicon words from DB, using fallback dataset:', error);
     return getFallbackWords();
