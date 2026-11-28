@@ -4,6 +4,7 @@ import prisma from '../prisma';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { jwtVerify } from 'jose';
+import fallbackLexiconData from '../../data/lexiconData.json';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret-for-development-only';
 
@@ -38,6 +39,26 @@ export type LexiconWordItem = {
   updatedAt: Date;
 };
 
+function getFallbackWords(): LexiconWordItem[] {
+  return (fallbackLexiconData as any[]).map((item, index) => ({
+    id: index + 1,
+    word: item.word,
+    slug: item.slug,
+    shortMeaning: item.shortMeaning || null,
+    personalNote: item.personalNote || null,
+    category: item.category,
+    categories: item.categories || [item.category],
+    importance: item.importance ?? 1,
+    fontSize: item.fontSize || 'md',
+    position: null,
+    animationStyle: item.animationStyle || 'drift-slow',
+    isPublished: true,
+    sortOrder: index,
+    createdAt: new Date('2026-01-01'),
+    updatedAt: new Date('2026-01-01')
+  }));
+}
+
 /**
  * Public: Get all published words for the /lexicon floating universe
  */
@@ -51,10 +72,13 @@ export async function getPublishedLexiconWords(): Promise<LexiconWordItem[]> {
         { word: 'asc' }
       ]
     });
-    return words;
+    if (words && words.length > 0) {
+      return words;
+    }
+    return getFallbackWords();
   } catch (error) {
-    console.error('Error fetching published lexicon words:', error);
-    return [];
+    console.error('Error fetching published lexicon words from DB, using fallback dataset:', error);
+    return getFallbackWords();
   }
 }
 
@@ -68,15 +92,19 @@ export async function getAdminLexiconWords(): Promise<LexiconWordItem[]> {
   }
 
   try {
-    return await prisma.lexiconWord.findMany({
+    const words = await prisma.lexiconWord.findMany({
       orderBy: [
         { sortOrder: 'asc' },
         { createdAt: 'desc' }
       ]
     });
+    if (words && words.length > 0) {
+      return words;
+    }
+    return getFallbackWords();
   } catch (error) {
-    console.error('Error fetching admin lexicon words:', error);
-    return [];
+    console.error('Error fetching admin lexicon words from DB, using fallback dataset:', error);
+    return getFallbackWords();
   }
 }
 
