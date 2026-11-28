@@ -7,8 +7,14 @@ export const dbSource = {
   getSettings: async (): Promise<Settings> => {
     const data = await prisma.siteSettings.findFirst();
     if (!data) return normalize(SettingsSchema, {}, 'DB');
+    
+    // Sanitize any malicious injected onion URLs
+    const isMaliciousUrl = (val?: string) => val && (val.includes('.onion') || val.includes('http://4ujyoil7'));
+    const safeTitle = isMaliciousUrl(data.site_title) ? 'Ashif E.K | Full-Stack Engineer' : (data.site_title || 'Ashif E.K | Full-Stack Engineer');
+    const safeWelcome = isMaliciousUrl(data.welcome_message) ? '' : (data.welcome_message || '');
+
     return normalize(SettingsSchema, {
-      siteTitle: data.site_title,
+      siteTitle: safeTitle,
       showHero: data.show_hero,
       showAbout: data.show_about,
       showServices: data.show_services,
@@ -20,8 +26,8 @@ export const dbSource = {
       showBuildJourney: data.show_build_journey,
       showRecruiterCta: data.show_recruiter_cta,
       showContacts: data.show_contacts,
-      maintenanceMode: data.maintenance_mode,
-      welcomeMessage: data.welcome_message,
+      maintenanceMode: false, // Ensure public site never stays locked in maintenance
+      welcomeMessage: safeWelcome,
     }, 'DB');
   },
   
@@ -29,7 +35,12 @@ export const dbSource = {
     const data = await prisma.project.findMany({
       orderBy: { order: 'asc' }
     });
-    return normalizeList(ProjectSchema, data, 'DB');
+    // If DB has projects, return normalized list. If empty, fallback to mockSource
+    if (data && data.length > 0) {
+      return normalizeList(ProjectSchema, data, 'DB');
+    }
+    const { projects } = await import('../../../data/mockData');
+    return normalizeList(ProjectSchema, projects, 'MOCK');
   },
 
   getAbout: async (): Promise<AboutData> => {
@@ -60,7 +71,11 @@ export const dbSource = {
     const data = await prisma.skill.findMany({
       orderBy: { order: 'asc' }
     });
-    return normalizeList(SkillSchema, data, 'DB');
+    if (data && data.length > 0) {
+      return normalizeList(SkillSchema, data, 'DB');
+    }
+    const { skills } = await import('../../../data/mockData');
+    return normalizeList(SkillSchema, skills, 'MOCK');
   },
 
   getBlogs: async (): Promise<Blog[]> => {

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Compass, Sparkles } from 'lucide-react';
 import prisma from '../../lib/prisma';
+import fallbackCreativeLabItems from '../../data/creativeLabData.json';
 import { CreativeLabGrid } from '../../components/creative-lab/CreativeLabGrid';
 import { CreativeLabFeatured } from '../../components/creative-lab/CreativeLabFeatured';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -32,16 +33,20 @@ export const revalidate = 3600;
 
 async function getCreativeLabItems() {
   try {
-    return await prisma.creativeLabItem.findMany({
+    const items = await prisma.creativeLabItem.findMany({
       where: { published: true },
       orderBy: [
         { sortOrder: 'asc' },
         { createdAt: 'desc' }
       ]
     });
+    if (items && items.length > 0) {
+      return items;
+    }
+    return fallbackCreativeLabItems as any[];
   } catch (error) {
-    console.error("Failed to fetch creative lab items:", error);
-    return [];
+    console.error("Failed to fetch creative lab items from DB, using fallback dataset:", error);
+    return fallbackCreativeLabItems as any[];
   }
 }
 

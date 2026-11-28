@@ -6,6 +6,7 @@ import {
 import { serverDataService as DataService } from '../../services/serverDataService';
 import HomeClient from '../../components/pages/HomeClient';
 import prisma from '../../lib/prisma';
+import fallbackCreativeLabItems from '../../data/creativeLabData.json';
 
 export const revalidate = 3600;
 
@@ -44,8 +45,12 @@ export default async function Home() {
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
       take: 4
     });
+    if (!creativeLabItems || creativeLabItems.length === 0) {
+      creativeLabItems = (fallbackCreativeLabItems as any[]).slice(0, 4);
+    }
   } catch (error) {
-    console.error("Failed to fetch creative lab items:", error);
+    console.error("Failed to fetch creative lab items, using fallback:", error);
+    creativeLabItems = (fallbackCreativeLabItems as any[]).slice(0, 4);
   }
 
 
