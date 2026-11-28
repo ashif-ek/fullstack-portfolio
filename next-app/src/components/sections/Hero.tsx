@@ -1,6 +1,7 @@
 'use client';
 import { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { BookOpen, Github, Instagram, Linkedin, Phone, Globe } from 'lucide-react';
 import { TbBrandFiverr, TbBrandWhatsapp } from 'react-icons/tb';
 import profileFallbackImage from '../../assets/profile.jpg';
@@ -77,7 +78,24 @@ const Hero = ({ condensed = false }: { condensed?: boolean }) => {
   );
 
   return (
-    <section id="hero" className={`relative flex flex-col justify-center items-center bg-academic-bg text-academic-text font-sans transition-all duration-500 ${condensed ? 'min-h-[55svh] pt-28 md:pt-32 pb-12' : 'min-h-[100svh] pt-28 md:pt-32 pb-16 md:pb-20'}`}>
+    <section id="hero" className={`relative flex flex-col justify-center items-center bg-academic-bg text-academic-text font-sans transition-all duration-500 overflow-hidden ${condensed ? 'min-h-[55svh] pt-28 md:pt-32 pb-12' : 'min-h-[100svh] pt-28 md:pt-32 pb-16 md:pb-20'}`}>
+      {/* Subtle Atmospheric Environmental Portrait Backdrop */}
+      <div 
+        className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" 
+        aria-hidden="true"
+      >
+        <Image
+          src="/preview.jpeg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center filter grayscale opacity-[0.06] dark:opacity-[0.08] transition-opacity duration-1000 scale-105"
+        />
+        {/* Soft Radial & Vignette Fade Mask so text and buttons remain crisp and legible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-academic-bg via-transparent to-academic-bg/80" />
+        <div className="absolute inset-0 bg-radial-vignette opacity-70" />
+      </div>
 
       <SocialLinks links={profile?.socialLinks || []} />
       <EmailLink email={profile?.email} />
