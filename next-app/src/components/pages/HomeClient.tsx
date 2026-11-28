@@ -69,6 +69,7 @@ export default function HomeClient({ settings, creativeLabItems }: HomeClientPro
           {settings.showSkills && <Skills condensed={false} />}
           {settings.showBlog && <BlogSection />}
           {settings.showCertificates && <Certificates />}
+          {settings.showRecruiterCta && <RecruiterCTA />}
           {settings.showContacts && <Contacts />}
         </>
       )}
