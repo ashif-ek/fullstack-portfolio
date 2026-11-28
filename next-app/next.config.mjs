@@ -1,4 +1,8 @@
 import withPWAInit from "@ducanh2912/next-pwa";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const withPWA = withPWAInit({
     dest: "public",
@@ -8,7 +12,9 @@ const withPWA = withPWAInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     serverExternalPackages: ['pg', '@prisma/adapter-pg'],
-    turbopack: {},
+    turbopack: {
+        root: __dirname,
+    },
     images: {
         formats: ['image/avif', 'image/webp'],
         remotePatterns: [
