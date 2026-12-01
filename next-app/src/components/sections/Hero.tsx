@@ -90,7 +90,7 @@ const Hero = ({ condensed = false }: { condensed?: boolean }) => {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center filter grayscale opacity-[0.16] dark:opacity-[0.20] transition-opacity duration-1000 scale-105"
+          className="object-cover object-center filter grayscale opacity-[0.24] dark:opacity-[0.28] transition-opacity duration-1000 scale-105"
         />
         {/* Soft Radial & Vignette Fade Mask so text and buttons remain crisp and legible */}
         <div className="absolute inset-0 bg-gradient-to-t from-academic-bg via-transparent to-academic-bg/60" />
