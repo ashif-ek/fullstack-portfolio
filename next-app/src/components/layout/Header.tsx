@@ -23,6 +23,7 @@ const Header = () => {
 
   const [isVisible, setIsVisible] = useState(true);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [showInstallModal, setShowInstallModal] = useState(false);
   const lastScrollY = useRef(0);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
 
@@ -42,16 +43,19 @@ const Header = () => {
     };
   }, []);
 
-  const handleInstallClick = async () => {
+  const handleInstallClick = () => {
+    setShowInstallModal(true);
+  };
+
+  const handleConfirmInstall = async () => {
     if (installPrompt) {
       installPrompt.prompt();
       const { outcome } = await installPrompt.userChoice;
       if (outcome === 'accepted') {
         setInstallPrompt(null);
       }
-    } else {
-      alert('To install this app, open your browser menu and select "Install App" or "Add to Home Screen".');
     }
+    setShowInstallModal(false);
   };
 
   useEffect(() => {
@@ -135,11 +139,12 @@ const Header = () => {
           <div className="hidden md:flex items-center space-x-3 lg:space-x-4">
             <button
               onClick={handleInstallClick}
-              className="p-2.5 rounded-lg border border-academic-border bg-academic-paper text-academic-primary hover:border-academic-primary hover:bg-academic-primary/5 transition-all duration-200 cursor-pointer flex items-center justify-center shadow-xs"
-              aria-label="Install App"
+              className="academic-button text-sm uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+              aria-label="Install PWA"
               title="Install App (PWA)"
             >
-              <Download size={16} />
+              <span>PWA</span>
+              <Download size={14} />
             </button>
             <Link
               href="/#contact"
@@ -263,6 +268,55 @@ const Header = () => {
           </div>
         </div>
       </div>
+
+      {/* Modern PWA Install Modal */}
+      {showInstallModal && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={() => setShowInstallModal(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-academic-border bg-academic-paper p-6 shadow-2xl text-academic-text"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-academic-primary/10 border border-academic-border flex items-center justify-center text-academic-primary">
+                <Download size={20} />
+              </div>
+              <div>
+                <h3 className="text-base font-serif font-bold text-academic-primary">
+                  Install Ashif E.K App
+                </h3>
+                <p className="text-xs text-academic-muted">
+                  Progressive Web App (PWA)
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm text-academic-muted leading-relaxed mb-6">
+              {installPrompt
+                ? 'Install this portfolio on your device for instant launch, standalone window mode, and offline access.'
+                : 'Add this portfolio to your home screen or desktop using your browser menu ("Install App" or "Add to Home Screen").'}
+            </p>
+
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => setShowInstallModal(false)}
+                className="px-4 py-2 rounded-lg border border-academic-border text-xs font-bold uppercase tracking-widest text-academic-muted hover:text-academic-primary hover:border-academic-primary transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmInstall}
+                className="academic-button text-xs uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download size={14} />
+                <span>{installPrompt ? 'Install' : 'Download'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
