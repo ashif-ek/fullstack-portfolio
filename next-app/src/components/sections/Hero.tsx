@@ -88,7 +88,9 @@ const Hero = ({ condensed = false }: { condensed?: boolean }) => {
           src="/preview.jpeg"
           alt=""
           fill
-          priority
+          loading="eager"
+          decoding="async"
+          quality={60}
           sizes="100vw"
           className="object-cover object-center filter grayscale opacity-[0.24] dark:opacity-[0.28] transition-opacity duration-1000 scale-105"
         />
