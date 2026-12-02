@@ -129,19 +129,18 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
-            <button
-              onClick={handleInstallClick}
-              className="relative cursor-pointer py-1 text-sm font-medium text-academic-muted hover:text-academic-primary transition-colors uppercase tracking-widest flex items-center gap-1.5"
-              aria-label="Download App"
-              title="Install / Download App"
-            >
-              <Download size={14} />
-              <span>Download</span>
-            </button>
           </nav>
 
           {/* Action Button */}
           <div className="hidden md:flex items-center space-x-3 lg:space-x-4">
+            <button
+              onClick={handleInstallClick}
+              className="p-2.5 rounded-lg border border-academic-border bg-academic-paper text-academic-primary hover:border-academic-primary hover:bg-academic-primary/5 transition-all duration-200 cursor-pointer flex items-center justify-center shadow-xs"
+              aria-label="Install App"
+              title="Install App (PWA)"
+            >
+              <Download size={16} />
+            </button>
             <Link
               href="/#contact"
               className="academic-button text-sm uppercase tracking-widest"
