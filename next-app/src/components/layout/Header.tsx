@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '../../context/AuthContext';
 import { useRecruiterMode } from '../../context/RecruiterContext';
 import { ThemeToggle } from '../ui/ThemeToggle';
-import { Briefcase, Terminal } from 'lucide-react';
+import { Briefcase, Terminal, Download } from 'lucide-react';
 
 const UserIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -22,8 +22,37 @@ const Header = () => {
   const { isRecruiterMode, toggleRecruiterMode } = useRecruiterMode();
 
   const [isVisible, setIsVisible] = useState(true);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
   const lastScrollY = useRef(0);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      const { outcome } = await installPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setInstallPrompt(null);
+      }
+    } else {
+      alert('To install this app, open your browser menu and select "Install App" or "Add to Home Screen".');
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,6 +129,15 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
+            <button
+              onClick={handleInstallClick}
+              className="relative cursor-pointer py-1 text-sm font-medium text-academic-muted hover:text-academic-primary transition-colors uppercase tracking-widest flex items-center gap-1.5"
+              aria-label="Download App"
+              title="Install / Download App"
+            >
+              <Download size={14} />
+              <span>Download</span>
+            </button>
           </nav>
 
           {/* Action Button */}
