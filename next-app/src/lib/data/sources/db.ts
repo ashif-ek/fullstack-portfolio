@@ -44,15 +44,27 @@ export const dbSource = {
   },
 
   getAbout: async (): Promise<AboutData> => {
-    const data = await prisma.profile.findFirst();
-    if (!data) return normalize(AboutSchema, {}, 'DB');
+    const [data, projectCount, certCount, skillCount] = await Promise.all([
+      prisma.profile.findFirst(),
+      prisma.project.count(),
+      prisma.certificate.count(),
+      prisma.skill.count(),
+    ]);
+    const { about: mockAbout } = await import('../../../data/mockData');
+    const fallbackStats = mockAbout[0]?.stats ?? { projects: 12, certificates: 10, technologies: 15 };
+
+    if (!data) return normalize(AboutSchema, mockAbout[0] ?? {}, 'MOCK');
     return normalize(AboutSchema, {
       id: String(data.id),
       avatar: data.avatar,
       introduction: data.introduction,
       experience: data.experience,
       philosophy: data.philosophy,
-      stats: { projects: 0, certificates: 0, technologies: 0 }
+      stats: {
+        projects: projectCount > 0 ? projectCount : fallbackStats.projects,
+        certificates: certCount > 0 ? certCount : fallbackStats.certificates,
+        technologies: skillCount > 0 ? skillCount : fallbackStats.technologies,
+      }
     }, 'DB');
   },
 
