@@ -1,119 +1,135 @@
-# Fullstack Portfolio
+# Full-Stack Portfolio — Ashif E.K
 
-A modern, full-stack portfolio application built with **Next.js** (Frontend) and **Django** (Backend). This project showcases a professional portfolio with dynamic content management capabilities.
+A modern, high-performance full-stack portfolio and multi-domain web platform built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Prisma 7**, and **PostgreSQL (Neon)**.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["Client & Subdomains"]
+        Main["ashifek.in\n(Portfolio & Recruiter Mode)"]
+        Journal["journal.ashifek.in\n(Editorial Blog)"]
+        Lab["lab.ashifek.in\n(Creative Lab)"]
+        Words["words.ashifek.in\n(Lexicon)"]
+    end
+
+    subgraph Edge["Next.js 16 App Router (Turbopack)"]
+        Proxy["proxy.ts\n(Subdomain & Auth Routing)"]
+        Pages["Server & Client Components\n(ISR / SSG / Dynamic)"]
+        API["API Routes & Server Actions\n(/api/data/*, /api/chat, /actions/*)"]
+    end
+
+    subgraph Data["Resilient Data Layer"]
+        Orch["Data Orchestrator\n(DB → Curated Fallback)"]
+        Prisma["Prisma 7 + @prisma/adapter-pg"]
+        Fallback["Curated JSON / Mock Fallbacks\n(157+ Lexicon, Creative Lab, Projects)"]
+    end
+
+    subgraph External["External Services"]
+        Neon[("Neon PostgreSQL")]
+        Cloud["Cloudinary\n(Video & Image CDN)"]
+        Gemini["Google Gemini AI\n(Portfolio Chatbot)"]
+        SMTP["Nodemailer / SMTP\n(Hire Me & Contact)"]
+        Cal["Google Calendar\n(Schedule Call)"]
+    end
+
+    Client --> Proxy --> Pages
+    Pages --> API
+    Pages --> Orch
+    API --> Orch
+    Orch --> Prisma --> Neon
+    Orch -.->|Fallback| Fallback
+    Lab --> Cloud
+    API --> Gemini
+    API --> SMTP
+    Main --> Cal
+```
+
+---
 
 ## 🚀 Tech Stack
 
-### Frontend
-- **Framework:** Next.js 16 (React 19)
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS 4
-- **State/Data Fetching:** TanStack Query (React Query)
-- **Animations:** Framer Motion, Lottie
-- **Icons:** React Icons, Lucide React
-- **HTTP Client:** Axios
+- **Styling:** Tailwind CSS 4 (`next-themes` with Dark default + Light toggle)
+- **Database & ORM:** PostgreSQL (Neon) with Prisma 7 (`@prisma/adapter-pg`)
+- **State & Forms:** TanStack Query, React Hook Form, Zod
+- **Animations & UI:** Framer Motion, Lucide React, React Icons
+- **Media & AI:** Cloudinary (video/image CDN), Google Gemini API (AI Chatbot)
+- **Email & Scheduling:** Nodemailer (SMTP), Google Calendar integration
 
-### Backend
-- **Framework:** Django 6
-- **API:** Django REST Framework (DRF)
-- **Database:** SQLite (Default for dev) / PostgreSQL (Recommended for prod)
-- **Image Processing:** Pillow
-- **CORS:** django-cors-headers
+---
+
+## ✨ Key Features
+
+- **Multi-Domain Subdomain Routing:** Canonical subdomains for the main portfolio (`www.ashifek.in`), editorial publication (`journal.ashifek.in`), interactive experiments (`lab.ashifek.in`), and curated lexicon (`words.ashifek.in`).
+- **Standard & Recruiter Modes:** Toggle between the full portfolio and a condensed Recruiter View with direct **Schedule Call**, **Hire Me** modal, and **CV / Resume** download tracking.
+- **Resilient Data Orchestration:** Server-side fetching with automatic fallbacks to curated datasets so pages remain available even during database interruptions.
+- **Interactive Terminal & AI Chatbot:** Built-in `/terminal` command interface and a Gemini-powered portfolio assistant.
+- **Admin Dashboard:** Protected `/admin` routes for managing projects, skills, blogs, creative lab items, lexicon entries, and site settings.
+
+---
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
+
 - Node.js (v20+ recommended)
-- Python (v3.10+ recommended)
-- Git
+- PostgreSQL database (e.g., Neon)
 
-### Installation
+### Installation & Local Development
 
-Clone the repository:
-```bash
-git clone https://github.com/yourusername/typescript-portfolio.git
-cd typescript-portfolio
-```
-
-#### Backend Setup
-
-1. Navigate to the backend directory:
+1. **Clone the repository:**
    ```bash
-   cd backend
+   git clone https://github.com/ashif-ek/fullstack-portfolio.git
+   cd typescript-portfolio/next-app
    ```
 
-2. Create and activate a virtual environment:
-   ```bash
-   # Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-
-   # macOS/Linux
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Apply migrations:
-   ```bash
-   python manage.py migrate
-   ```
-
-5. Run the development server:
-   ```bash
-   python manage.py runserver
-   ```
-   The backend API will be available at `http://localhost:8000`.
-
-#### Frontend Setup
-
-1. Navigate to the frontend directory (open a new terminal):
-   ```bash
-   cd next-app
-   ```
-
-2. Install dependencies:
+2. **Install dependencies** (automatically runs `prisma generate` via `postinstall`):
    ```bash
    npm install
    ```
 
-3. Run the development server:
+3. **Configure environment variables:**
+   Create `next-app/.env` with your `DATABASE_URL` and any optional keys (`JWT_SECRET`, `GEMINI_API_KEY`, `SMTP_*`).
+
+4. **Run the development server:**
    ```bash
    npm run dev
    ```
-   The application will be available at `http://localhost:3000`.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+---
 
 ## 📂 Project Structure
 
-```
+```text
 typescript-portfolio/
-├── backend/                # Django backend
-│   ├── portfolio_backend/  # Main project configuration
-│   ├── manage.py           # Django management script
-│   └── requirements.txt    # Python dependencies
-├── next-app/               # Next.js frontend
-│   ├── src/                # Source code
-│   │   ├── app/            # App router pages
-│   │   ├── components/     # React components
-│   │   └── hooks/          # Custom hooks
-│   ├── package.json        # Node.js dependencies
-│   └── tailwind.config.ts  # Tailwind configuration
+├── next-app/
+│   ├── prisma/                 # Prisma schema, config & seed scripts
+│   ├── public/                 # Static assets, resume PDFs, PWA manifest
+│   └── src/
+│       ├── app/                # App Router pages, API routes & Server Actions
+│       ├── components/         # UI, section, journal, creative-lab & admin components
+│       ├── context/            # Auth & Recruiter Mode contexts
+│       ├── data/               # Curated fallback datasets (lexicon, creative lab, mock)
+│       ├── hooks/              # Custom React Query hooks
+│       ├── lib/                # Prisma client, data orchestrator, email & utilities
+│       └── proxy.ts            # Subdomain & auth middleware
 └── README.md
 ```
 
-## ✨ Features
-- **Dynamic Content:** Manage portfolio items via Django Admin.
-- **Responsive Design:** Fully responsive UI/UX with Tailwind CSS.
-- **Admin Dashboard:** Secure admin area for content updates.
-- **Contact Form:** Integrated with Formspree (or custom backend).
-- **Dark Mode:** (If applicable)
-
-## 🤝 Contributing
-Contributions are welcome! Please check out the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines.
+---
 
 ## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+
+This project is licensed under the MIT License.
