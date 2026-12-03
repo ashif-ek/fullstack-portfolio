@@ -220,13 +220,26 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
-            <Link
-              href="/#contact"
-              onClick={closeMenu}
-              className="inline-block academic-button uppercase tracking-widest mb-4"
-            >
-              Collaborate
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
+              <button
+                onClick={() => {
+                  closeMenu();
+                  handleInstallClick();
+                }}
+                className="academic-button uppercase tracking-widest flex items-center gap-1.5 cursor-pointer"
+                aria-label="Install PWA"
+              >
+                <span>PWA</span>
+                <Download size={14} />
+              </button>
+              <Link
+                href="/#contact"
+                onClick={closeMenu}
+                className="inline-block academic-button uppercase tracking-widest"
+              >
+                Collaborate
+              </Link>
+            </div>
             
             <div className="px-6 pb-4">
               <button
