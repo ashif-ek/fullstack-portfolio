@@ -49,7 +49,7 @@ const Header = () => {
 
   const handleConfirmInstall = async () => {
     if (installPrompt) {
-      installPrompt.prompt();
+      await installPrompt.prompt();
       const { outcome } = await installPrompt.userChoice;
       if (outcome === 'accepted') {
         setInstallPrompt(null);
@@ -87,13 +87,13 @@ const Header = () => {
     };
   }, []);
 
-  // Toggle body scroll when mobile menu is open
+  // Toggle body scroll when mobile menu or install modal is open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    document.body.style.overflow = isOpen || showInstallModal ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [isOpen]);
+  }, [isOpen, showInstallModal]);
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -105,6 +105,7 @@ const Header = () => {
   const closeMenu = () => setIsOpen(false);
 
   return (
+    <>
     <header 
       className={`fixed w-full z-50 transition-all duration-300 ease-in-out ${isRecruiterMode ? 'top-10' : 'top-0'} ${
         isVisible || isRecruiterMode || isOpen ? 'translate-y-0' : '-translate-y-full'
@@ -268,6 +269,7 @@ const Header = () => {
           </div>
         </div>
       </div>
+    </header>
 
       {/* Modern PWA Install Modal */}
       {showInstallModal && (
@@ -317,7 +319,7 @@ const Header = () => {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };
 
