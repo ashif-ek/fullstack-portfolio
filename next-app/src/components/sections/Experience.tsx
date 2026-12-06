@@ -212,7 +212,7 @@ export default function Experience() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.2 }}
                   className="academic-card relative bg-slate-900 dark:bg-academic-paper border border-white/10 dark:border-academic-border rounded-2xl px-6 py-5 shadow-xl shadow-black/10 flex items-center justify-between group overflow-hidden hover:-translate-y-[2px] hover:border-white/20 dark:hover:border-academic-primary/30 hover:shadow-2xl hover:shadow-black/20 transition-all duration-300 mx-auto w-full max-w-[340px]"
                 >
                   <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500" />
@@ -243,7 +243,7 @@ export default function Experience() {
                     initial={{ height: 0 }}
                     whileInView={{ height: 'calc(100% - 100px)' }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
                     className="absolute left-10 top-16 w-[1.5px] bg-academic-border rounded-full"
                   />
                   {/* Root to Spine Connector */}
@@ -251,7 +251,7 @@ export default function Experience() {
                     initial={{ width: 0 }}
                     whileInView={{ width: '40px' }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: 0.1, ease: 'easeOut' }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
                     className="absolute left-0 top-16 h-[1.5px] bg-academic-border rounded-full"
                   />
                 </div>
@@ -269,7 +269,7 @@ export default function Experience() {
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.5 + (i * 0.15) }}
+                        transition={{ duration: 0.2, delay: i * 0.04 }}
                       >
                         {/* Horizontal Branch from Spine to Card (Desktop) */}
                         <div className="hidden lg:block absolute -left-14 top-10">
@@ -277,7 +277,7 @@ export default function Experience() {
                             initial={{ width: 0 }}
                             whileInView={{ width: '40px' }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: 0.6 + (i * 0.15), ease: 'easeOut' }}
+                            transition={{ duration: 0.2, ease: 'easeOut' }}
                             className={`h-[1.5px] rounded-full transition-colors duration-300 ${isHovered ? 'bg-academic-accent' : 'bg-academic-border'}`}
                           />
                         </div>
@@ -287,7 +287,7 @@ export default function Experience() {
                           initial={{ opacity: 0, scale: 0 }}
                           whileInView={{ opacity: 1, scale: 1 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.3, delay: 0.8 + (i * 0.15) }}
+                          transition={{ duration: 0.15 }}
                           className={`hidden lg:flex absolute -left-[23px] top-[35px] w-[10px] h-[10px] rounded-full bg-academic-paper border flex items-center justify-center transition-all duration-300 z-20 ${
                             isHovered ? 'scale-125 border-academic-accent' : 'border-academic-border'
                           }`}
