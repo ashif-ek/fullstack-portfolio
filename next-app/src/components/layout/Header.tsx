@@ -181,7 +181,7 @@ const Header = () => {
               >
                 <Briefcase size={14} className={isRecruiterMode ? 'animate-pulse' : ''} />
                 <span className="text-[10px] font-black uppercase tracking-widest hidden xl:inline">
-                  {isRecruiterMode ? 'Recruiter Mode' : 'Standard View'}
+                   {isRecruiterMode ? 'Recruiter Mode' : 'Standard View'}
                 </span>
               </button>
             </div>
