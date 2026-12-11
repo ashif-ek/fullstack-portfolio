@@ -110,7 +110,11 @@ export const dbSource = {
     const data = await prisma.certificate.findMany({
       orderBy: { order: 'asc' }
     });
-    return normalizeList(CertificateSchema, data, 'DB');
+    if (data && data.length > 0) {
+      return normalizeList(CertificateSchema, data, 'DB');
+    }
+    const { certificates } = await import('../../../data/mockData');
+    return normalizeList(CertificateSchema, certificates, 'MOCK');
   },
 
   getMessages: async (): Promise<Message[]> => {
