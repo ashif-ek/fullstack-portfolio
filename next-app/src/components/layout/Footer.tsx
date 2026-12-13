@@ -32,6 +32,8 @@ const Footer = () => {
   ];
 
   const contactLinks = [
+    { name: 'hi@ashifek.in', url: 'mailto:hi@ashifek.in' },
+    { name: 'work@ashifek.in', url: 'mailto:work@ashifek.in' },
     { name: 'ashifek11@gmail.com', url: 'mailto:ashifek11@gmail.com' },
     { name: '+91 90374 99763', url: 'tel:+919037499763' },
     { name: 'WhatsApp', url: 'https://wa.me/919037499763' },
