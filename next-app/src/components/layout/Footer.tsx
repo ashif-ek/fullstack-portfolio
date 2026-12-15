@@ -58,7 +58,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12 md:mb-16">
 
           {/* Brand section */}
-          <div className="md:col-span-2 lg:col-span-4 flex flex-col lg:border-r border-academic-border lg:pr-8">
+          <div className="md:col-span-2 lg:col-span-3 flex flex-col lg:border-r border-academic-border lg:pr-6">
             <h3 className="text-2xl font-serif font-bold text-academic-primary mb-4 italic transition-transform duration-500 hover:-translate-y-1 hover:text-academic-accent cursor-default">
               Ashif E.K
             </h3>
@@ -91,61 +91,60 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact & Registry */}
+          {/* Direct Contact */}
           <div className="md:col-span-1 lg:col-span-3 flex flex-col">
-            <div className="mb-6">
-              <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-academic-muted mb-4">
-                Direct Contact
-              </h4>
-              <ul className="space-y-2">
-                {contactLinks.map((link, index) => (
-                  <li key={`contact-${index}`}
-                      onMouseEnter={() => setIsHovered(`contact-${index}`)}
-                      onMouseLeave={() => setIsHovered(null)}
-                      className="transform transition-transform duration-300 hover:translate-x-1"
+            <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-academic-muted mb-4">
+              Direct Contact
+            </h4>
+            <ul className="space-y-2.5">
+              {contactLinks.map((link, index) => (
+                <li key={`contact-${index}`}
+                    onMouseEnter={() => setIsHovered(`contact-${index}`)}
+                    onMouseLeave={() => setIsHovered(null)}
+                    className="transform transition-transform duration-300 hover:translate-x-1"
+                >
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-xs transition-colors duration-300 font-medium flex items-center gap-2 ${isHovered === `contact-${index}` ? 'text-academic-secondary' : 'text-academic-primary'}`}
                   >
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`text-xs transition-colors duration-300 font-medium flex items-center gap-2 ${isHovered === `contact-${index}` ? 'text-academic-secondary' : 'text-academic-primary'}`}
-                    >
-                      <span className={`w-1 h-1 rounded-full bg-academic-secondary transition-opacity duration-300 ${isHovered === `contact-${index}` ? 'opacity-100' : 'opacity-0'}`} />
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    <span className={`w-1 h-1 rounded-full bg-academic-secondary transition-opacity duration-300 ${isHovered === `contact-${index}` ? 'opacity-100' : 'opacity-0'}`} />
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div>
-              <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-academic-muted mb-4">
-                Social Registry
-              </h4>
-              <ul className="space-y-2">
-                {socialLinks.map((link, index) => (
-                  <li key={`social-${index}`}
-                      onMouseEnter={() => setIsHovered(`social-${index}`)}
-                      onMouseLeave={() => setIsHovered(null)}
-                      className="transform transition-transform duration-300 hover:translate-x-1"
+          {/* Social Registry */}
+          <div className="md:col-span-1 lg:col-span-2 flex flex-col">
+            <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-academic-muted mb-4">
+              Social Registry
+            </h4>
+            <ul className="space-y-2.5">
+              {socialLinks.map((link, index) => (
+                <li key={`social-${index}`}
+                    onMouseEnter={() => setIsHovered(`social-${index}`)}
+                    onMouseLeave={() => setIsHovered(null)}
+                    className="transform transition-transform duration-300 hover:translate-x-1"
+                >
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-xs transition-colors duration-300 font-medium flex items-center gap-2 ${isHovered === `social-${index}` ? 'text-academic-accent' : 'text-academic-primary'}`}
                   >
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`text-xs transition-colors duration-300 font-medium flex items-center gap-2 ${isHovered === `social-${index}` ? 'text-academic-accent' : 'text-academic-primary'}`}
-                    >
-                      <span className={`w-1 h-1 rounded-full bg-academic-secondary transition-opacity duration-300 ${isHovered === `social-${index}` ? 'opacity-100' : 'opacity-0'}`} />
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    <span className={`w-1 h-1 rounded-full bg-academic-secondary transition-opacity duration-300 ${isHovered === `social-${index}` ? 'opacity-100' : 'opacity-0'}`} />
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Identification */}
-          <div className="md:col-span-2 lg:col-span-3 flex flex-col lg:border-l border-academic-border lg:pl-8">
+          <div className="md:col-span-2 lg:col-span-2 flex flex-col lg:border-l border-academic-border lg:pl-6">
             <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-academic-muted mb-4">
               Temporal Data
             </h4>
