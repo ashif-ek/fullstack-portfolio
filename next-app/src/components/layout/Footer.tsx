@@ -29,6 +29,7 @@ const Footer = () => {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ashifek/' },
     { name: 'GitHub', url: 'https://github.com/ashif-ek' },
     { name: 'Instagram', url: 'https://www.instagram.com/ashif_e.k' },
+    { name: 'Docs Stack', url: 'https://ashif-ek.github.io/docs-stack-material/' },
   ];
 
   const contactLinks = [
