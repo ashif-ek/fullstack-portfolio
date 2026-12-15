@@ -44,7 +44,7 @@ export const dbSource = {
   },
 
   getAbout: async (): Promise<AboutData> => {
-    const [data, projectCount, certCount, skillCount] = await Promise.all([
+    const [profileRes, projRes, certRes, skillRes] = await Promise.allSettled([
       prisma.profile.findFirst(),
       prisma.project.count(),
       prisma.certificate.count(),
@@ -52,6 +52,10 @@ export const dbSource = {
     ]);
     const { about: mockAbout } = await import('../../../data/mockData');
     const fallbackStats = mockAbout[0]?.stats ?? { projects: 12, certificates: 10, technologies: 15 };
+    const data = profileRes.status === 'fulfilled' ? profileRes.value : null;
+    const projectCount = projRes.status === 'fulfilled' ? projRes.value : 0;
+    const certCount = certRes.status === 'fulfilled' ? certRes.value : 0;
+    const skillCount = skillRes.status === 'fulfilled' ? skillRes.value : 0;
 
     if (!data) return normalize(AboutSchema, mockAbout[0] ?? {}, 'MOCK');
     return normalize(AboutSchema, {
@@ -91,20 +95,41 @@ export const dbSource = {
   },
 
   getBlogs: async (): Promise<Blog[]> => {
-    const data = await prisma.blog.findMany({
-      orderBy: { date: 'desc' }
-    });
-    return normalizeList(BlogSchema, data, 'DB');
+    try {
+      const data = await prisma.blog.findMany({
+        orderBy: { date: 'desc' }
+      });
+      if (data && data.length > 0) {
+        return normalizeList(BlogSchema, data, 'DB');
+      }
+    } catch {}
+    const { blogs } = await import('../../../data/mockData');
+    return normalizeList(BlogSchema, blogs, 'MOCK');
   },
 
   getTools: async (): Promise<Tool[]> => {
-    const data = await prisma.tool.findMany({
-      orderBy: { order: 'asc' }
-    });
-    return normalizeList(ToolSchema, data, 'DB');
+    try {
+      const data = await prisma.tool.findMany({
+        orderBy: { order: 'asc' }
+      });
+      if (data && data.length > 0) {
+        return normalizeList(ToolSchema, data, 'DB');
+      }
+    } catch {}
+    const { tools } = await import('../../../data/mockData');
+    return normalizeList(ToolSchema, tools, 'MOCK');
   },
 
-  getServices: async (): Promise<Service[]> => (await prisma.service.findMany({ orderBy: { order: 'asc' } })) as unknown as Service[],
+  getServices: async (): Promise<Service[]> => {
+    try {
+      const data = await prisma.service.findMany({ orderBy: { order: 'asc' } });
+      if (data && data.length > 0) {
+        return data as unknown as Service[];
+      }
+    } catch {}
+    const { services } = await import('../../../data/mockData');
+    return services;
+  },
 
   getCertificates: async (): Promise<Certificate[]> => {
     const data = await prisma.certificate.findMany({
